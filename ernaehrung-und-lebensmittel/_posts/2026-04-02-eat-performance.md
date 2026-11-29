@@ -2,7 +2,10 @@
 author: Tomislav
 title: eat Performance
 slogan: Online-Shop und Hersteller für Bio-Lebensmittel
-targetUrl: https://t.adcell.com/p/click?promoId=372204&slotId=101181
+targetUrl: ../
+ctaButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
+sidebarButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
+contentButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
 image: /assets/images/eat-performance_logo.png
 screenshot: /assets/images/screenshots/eat-performance_screenshot.jpg
 rubric: Ernährung & Lebensmittel
