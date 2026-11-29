@@ -2,7 +2,10 @@
 author: Tomislav
 title: JUST TASTE
 slogan: Bio-Gemüsepasta als Alternative zu Weizennudeln
-targetUrl: https://t.adcell.com/click.php?bid=347898-101181
+targetUrl: ../
+ctaButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
+sidebarButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
+contentButtonText: "Ähnliche Produkte in der Rubrik Ernährung & Lebensmittel"
 image: /assets/images/just-taste_logo.png
 screenshot: /assets/images/screenshots/just-taste_screenshot.jpg
 rubric: Ernährung & Lebensmittel
