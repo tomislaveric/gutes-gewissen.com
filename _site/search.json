@@ -2,6 +2,30 @@
   
     {
 
+      "title"       : "loud + proud",
+      "url"         : "/mode-und-kleidung/loud-proud/",
+      "category"    : "",
+      "tags"        : "Nachhaltig, Kleidung, Kindekleidung, Babykleidung, GOTS zertifiziert",
+      "date"        : "2026-11-29 00:00:00 +0100",
+      "shippings"   : "Versandkosten von 4,90 Euro für Bestellungen bis 50 EuroVersandkostenfreie Lieferung ab 50 Euro BestellwertWeltweiter Versand verfügbar",
+      "image"       : "/assets/images/loud-proud_logo.png"
+
+    } ,
+  
+    {
+
+      "title"       : "greenjama",
+      "url"         : "/mode-und-kleidung/greenjama/",
+      "category"    : "",
+      "tags"        : "Nachhaltig, Kleidung, Nachtwäsche, Homewear, Damen, Herren, GOTS zertifiziert",
+      "date"        : "2026-11-29 00:00:00 +0100",
+      "shippings"   : "Versandkosten von 4,90 Euro für Bestellungen bis 50 EuroVersandkostenfreie Lieferung ab 50 Euro BestellwertWeltweiter Versand verfügbar",
+      "image"       : "/assets/images/greenjama_logo.png"
+
+    } ,
+  
+    {
+
       "title"       : "DAMASU-Holzkunst",
       "url"         : "/spielzeug-und-hobby/damasu-holzkunst/",
       "category"    : "",

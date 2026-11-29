@@ -132,7 +132,7 @@
     searchInput: document.getElementById('search-input'),
     resultsContainer: document.getElementById('results-container'),
     json: '/search.json',
-    searchResultTemplate: '<div class="dropdown-item m-2"><img class="search-result-img" src="{image}" alt="gutes-gewissen.com logo" /><a class="ml-2" href="https://gutes-gewissen.com{url}">{title}</a></div>'
+    searchResultTemplate: '<div class="dropdown-item m-2"><img class="search-result-img" src="{image}" alt="gutes-gewissen.com logo" /><a class="ml-2" href="{url}">{title}</a></div>'
   });
 </script>
         </div>
@@ -158,6 +158,34 @@
   </div>
 </div>
   
+<p>&lt;?php
+$file = ‘https://t.adcell.com/click.php?bid=506508-101181’;
+$title = ‘loud + proud’;
+$file_headers = @get_headers($file);
+$content = file_get_contents($file);
+if(!$file_headers || $file_headers[0] == ‘HTTP/1.1 404 Not Found’) {
+    echo $title . “ -&gt; “ . “NOT FOUND”;
+} else if (str_contains($content, ‘This link is inactive’)) {
+    echo $title . “ -&gt; “ . “INACTIVE”;
+} else {
+    echo $title . “ -&gt; “ . “OK”;
+}
+?&gt;</p>
+
+<p>&lt;?php
+$file = ‘https://t.adcell.com/click.php?bid=383500-101181’;
+$title = ‘greenjama’;
+$file_headers = @get_headers($file);
+$content = file_get_contents($file);
+if(!$file_headers || $file_headers[0] == ‘HTTP/1.1 404 Not Found’) {
+    echo $title . “ -&gt; “ . “NOT FOUND”;
+} else if (str_contains($content, ‘This link is inactive’)) {
+    echo $title . “ -&gt; “ . “INACTIVE”;
+} else {
+    echo $title . “ -&gt; “ . “OK”;
+}
+?&gt;</p>
+
 <p>&lt;?php
 $file = ‘https://t.adcell.com/click.php?bid=676524-101181’;
 $title = ‘DAMASU-Holzkunst’;
