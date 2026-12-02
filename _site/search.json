@@ -2,6 +2,18 @@
   
     {
 
+      "title"       : "Hungry Lions",
+      "url"         : "/tierfutter-und-tierbedarf/hungry-lions/",
+      "category"    : "",
+      "tags"        : "Nachhaltig, Tierfutter, Tiernahrung, Katze, Made-in-Austria, Bio, Katzenfutter",
+      "date"        : "2026-12-02 00:00:00 +0100",
+      "shippings"   : "Lieferung nach Österreich und DeutschlandVersandkosten 4,99 Euro pro BestellungKostenloser Versand ab 47,99 Euro BestellwertVersand in der Regel innerhalb eines WerktagsZustellung in 2–4 WerktagenÖsterreichische Post (AT), DHL (DE), mit Sendungsverfolgung30 Tage Rückgaberecht für ungeöffnete Ware, Rücksendung kostenlos",
+      "image"       : "/assets/images/hungry-lions_logo.png"
+
+    } ,
+  
+    {
+
       "title"       : "loud + proud",
       "url"         : "/mode-und-kleidung/loud-proud/",
       "category"    : "",
