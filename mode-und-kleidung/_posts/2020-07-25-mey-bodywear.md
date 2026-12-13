@@ -2,7 +2,10 @@
 author: Tomislav
 title: mey Bodywear
 slogan: Unterwäsche aus europäischer Produktion
-targetUrl: https://www.awin1.com/awclick.php?gid=341146&mid=11375&awinaffid=731132&linkid=2195913&clickref=
+targetUrl: https://www.awin1.com/cread.php?awinmid=14336&awinaffid=731132&clickref=&ued=https%3A%2F%2Fwww.otto.de%2Fsuche%2FMey%2F
+ctaButtonText: "mey Produkte bei otto.de ansehen"
+sidebarButtonText: "mey Produkte bei otto.de ansehen"
+contentButtonText: "mey Produkte bei otto.de ansehen"
 image: /assets/images/Mey-Bodywear.png
 screenshot: /assets/images/screenshots/Mey-Bodywear_screenshot.jpg
 rubric: Mode & Kleidung
@@ -25,13 +28,6 @@ contact: [
     "Email: service@mey.com",
     "Adresse: mey Handels GmbH, Auf Steingen 6, 72459 Albstadt"
 ]
-affiliateElements: [
-    [
-    "Produkte im Online-Shop von otto.de", 
-    "https://www.awin1.com/cread.php?awinmid=14336&awinaffid=731132&clickref=&ued=https%3A%2F%2Fwww.otto.de%2Fsuche%2FMey%2F", 
-    "/assets/images/otto.png"
-    ]
-]
 media: ["https://www.youtube.com/embed/T8pjhG5nbuQ"]
 shortDescription: "mey Bodywear ist ein traditionsreiches deutsches Unternehmen mit nachhaltiger und fairer Herstellung von Damen- und Herren-Unterwäsche in Europa."
 description: "mey ist ein deutsches Unternehmen mit Online-Versandhandel sowie stationären Verkäufen in Europa. Verkauft wird Wäsche in Premiumqualität. Das Design der mey Produkte spiegelt klare Linien und Formen wider und lässt Qualität und ein nachhaltiges Trendbewusstsein erkennen. So sind Formen, Schnitte und Farben stets zeitlos gehalten. Auch dies entspricht der Geisteshaltung der Marke, die es sich zum Ziel macht, klassische und trotzdem moderne Kleidungsstücke zu kreieren, die nicht so schnell aus der Mode geraten. "
@@ -43,7 +39,7 @@ mey steht für nachhaltige Produktion, hochqualitative Stoffe, Handwerkskunst un
 
 ### Die Prinzipien von mey Bodywear
 
-Das Thema [Nachhaltigkeit](https://www.mey.com/de/nachhaltigkeit){:target="_blank"} ist für mey kein Trend, sondern Tradition. Das Prinzip des nachhaltigen Wirtschaftens vertritt das Unternehmen bereits seit seiner Gründung und lebt dies in Form der stetigen Verbesserung von Standards und Produktionsabläufen. Da die Produktion das Herz des Unternehmens ist und seinen Erfolg auch in der Zukunft sicherstellt, muss gerade sie den hohen Ansprüchen in Sachen Nachhaltigkeit gerecht werden. So hat sich mey der Einhaltung der 17 Sustainable Development Goals der UN verschrieben. Diese setzen sich für Initiativen nachhaltiger Entwicklung auf ökonomischer, ökologischer und sozialer Ebene ein.
+Das Thema Nachhaltigkeit ist für mey kein Trend, sondern Tradition. Das Prinzip des nachhaltigen Wirtschaftens vertritt das Unternehmen bereits seit seiner Gründung und lebt dies in Form der stetigen Verbesserung von Standards und Produktionsabläufen. Da die Produktion das Herz des Unternehmens ist und seinen Erfolg auch in der Zukunft sicherstellt, muss gerade sie den hohen Ansprüchen in Sachen Nachhaltigkeit gerecht werden. So hat sich mey der Einhaltung der 17 Sustainable Development Goals der UN verschrieben. Diese setzen sich für Initiativen nachhaltiger Entwicklung auf ökonomischer, ökologischer und sozialer Ebene ein.
 
 ### Die Leitlinien von mey Bodywear
 
