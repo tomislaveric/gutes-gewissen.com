@@ -55,3 +55,8 @@ defaults:
     values:
       layout: "site"
       permalink: /:categories/:title/
+# Deployment tooling and local drafts are never published.
+exclude:
+  - scripts
+  - todo
+  - _push.sh

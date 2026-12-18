@@ -1,0 +1,3 @@
+# Overrides for the develop build (dev.gutes-gewissen.com).
+# Used by scripts/build-site.sh: jekyll build --config _config.yml,_config.dev.yml
+url: 'https://dev.gutes-gewissen.com'

@@ -1,0 +1,24 @@
+# Apache configuration for dev.gutes-gewissen.com.
+# Same as the production .htaccess, minus the www redirect (which would send
+# visitors to www.dev.gutes-gewissen.com) and with search indexing blocked.
+
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    ErrorDocument 404 /
+    ErrorDocument 500 /
+
+    RewriteEngine On
+    RewriteBase /
+
+    AddHandler x-mapp-php6 .php3 .php4 .php .phtml
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /_site/index.php [L]
+
+    Redirect 301 "/oekostrom-und-oekogas/greenpeace-energy/" "/oekostrom-und-oekogas/green-planet-energy/"
+    Redirect 301 "/secondhand-und-upcycling/roadside-vintage/" "/secondhand-und-upcycling/"
+</IfModule>

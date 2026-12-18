@@ -1,3 +1,4 @@
+{% if jekyll.environment == "production" %}
 <div class="mt-2">Werbeanzeige</div>
 {% if type == "vertical" %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -24,4 +25,5 @@
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+{% endif %}
 {% endif %}

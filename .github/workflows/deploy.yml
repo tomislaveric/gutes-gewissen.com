@@ -1,0 +1,90 @@
+name: Deploy site
+
+# Pushes to `develop` deploy to DEV (dev.gutes-gewissen.com). Manual runs can
+# choose DEV or PROD: DEV builds `develop`, PROD builds `master`. Each target
+# uses its own GitHub environment's secrets, variables, URL, and remote path.
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment environment
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - prod
+      dry_run:
+        description: Only list what would change on the server (no upload)
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: site-${{ inputs.target || 'dev' }}
+  cancel-in-progress: ${{ inputs.target != 'prod' }}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: gutes-gewissen-${{ inputs.target || 'dev' }}
+      url: ${{ vars.SITE_PUBLIC_URL }}
+    env:
+      TARGET: ${{ inputs.target || 'dev' }}
+    steps:
+      - name: Check out ${{ (inputs.target || 'dev') == 'prod' && 'master' || 'develop' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ (inputs.target || 'dev') == 'prod' && 'master' || 'develop' }}
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Build site
+        id: build
+        run: |
+          set -euo pipefail
+          SITE_DIR="$(./scripts/build-site.sh | tail -n 1)"
+          echo "site=${SITE_DIR}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify Apache configuration
+        env:
+          STAGING_DIR: ${{ steps.build.outputs.site }}
+        run: |
+          set -euo pipefail
+          test -f "$STAGING_DIR/.htaccess"
+          test -r "$STAGING_DIR/.htaccess"
+          if [[ "$TARGET" == "dev" ]]; then
+            grep -q "X-Robots-Tag" "$STAGING_DIR/.htaccess"
+            if grep -rlq "matomo.js\|adsbygoogle" "$STAGING_DIR" --include=*.html; then
+              echo "::error::Dev build contains Matomo or AdSense code"
+              exit 1
+            fi
+          fi
+
+      - name: Install sshpass
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
+
+      - name: Deploy over SSH
+        env:
+          STAGING_DIR: ${{ steps.build.outputs.site }}
+          DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          DEPLOY_SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          DEPLOY_SSH_PASSWORD: ${{ secrets.DEPLOY_SSH_PASSWORD }}
+          DEPLOY_REMOTE_PATH: ${{ vars.DEPLOY_REMOTE_PATH }}
+          DEPLOY_SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: ./scripts/deploy-site.sh

@@ -28,6 +28,7 @@ websiteTitle: gutes-gewissen
     endif %}{% endif %}</title>
   <link rel="stylesheet" href="/assets/css/theme.bootstrap_4.min.css">
 
+  {% if jekyll.environment == "production" %}
        <!-- Matomo -->
        <script>
          var _paq = window._paq = window._paq || [];
@@ -43,6 +44,7 @@ websiteTitle: gutes-gewissen
          })();
        </script>
        <!-- End Matomo Code -->
+  {% endif %}
   {% if page.url == '/' %}
   <script type="application/ld+json">
   {
