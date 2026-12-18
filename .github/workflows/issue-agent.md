@@ -29,7 +29,7 @@ timeout-minutes: 30
 # `bundle exec jekyll build` to verify its changes.
 steps:
   - name: Set up Ruby
-    uses: ruby/setup-ruby@v1
+    uses: ruby/setup-ruby@v1.349.0
     with:
       ruby-version: .ruby-version
       bundler-cache: true
