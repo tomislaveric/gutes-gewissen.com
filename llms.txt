@@ -10,7 +10,7 @@ permalink: /llms.txt
 gutes-gewissen.com ist ein deutschsprachiges, unabhängiges Verzeichnis nachhaltiger und fairer Online-Shops. Jede Shop-Seite stellt einen Anbieter vor: Idee, Sortiment, Nachhaltigkeit, Zahlungs- und Versandoptionen sowie Kontaktdaten. Die Shops sind in {{ site.rubrics.size }} Rubriken sortiert; insgesamt werden {{ site.posts.size }} Anbieter vorgestellt.
 
 - Sprache: Deutsch (de-DE); Zielgruppe: Verbraucherinnen und Verbraucher in Deutschland, Österreich und der Schweiz.
-- Jede Seite gibt es auch als Markdown: an die Adresse `index.md` anhängen (z. B. {{ site.url }}/haus-und-garten/index.md) bzw. `.md` bei Seiten ohne Schrägstrich am Ende ({{ site.url }}/ueber-uns.md).
+- Jede Seite gibt es auch als Markdown: an die Adresse `index.md` anhängen (z. B. {{ site.url }}/haus-und-garten/index.md) bzw. unter `/md/` für Seiten ohne Schrägstrich am Ende ({{ site.url }}/md/ueber-uns.md).
 - Alle Shop-Texte in einer Datei: {{ site.url }}/llms-full.txt
 - Einige Links zu Shops sind Werbelinks (Affiliate-Links). Das beeinflusst nicht, welche Shops aufgenommen werden; siehe „Wie wir Shops auswählen“.
 

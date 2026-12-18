@@ -5,7 +5,7 @@
 # After the site is written, this writes a plain Markdown copy of every shop
 # page, rubric page and text page next to its HTML:
 #   /haus-und-garten/sigg/       -> /haus-und-garten/sigg/index.md
-#   /ueber-uns                   -> /ueber-uns.md
+#   /ueber-uns                   -> /md/ueber-uns.md
 #   /                            -> /index.md
 # plus /llms-full.txt, all shop pages in one file.
 #
@@ -20,8 +20,11 @@ require "yaml"
 module MarkdownTwins
   module_function
 
+  # Pages without a trailing slash (/ueber-uns) get their twin in /md/: a
+  # /ueber-uns.md next to ueber-uns.html would be picked by Apache MultiViews
+  # for /ueber-uns and served instead of the HTML.
   def twin_path(url)
-    url.end_with?("/") ? "#{url}index.md" : "#{url}.md"
+    url.end_with?("/") ? "#{url}index.md" : "/md#{url}.md"
   end
 
   def absolute(site, url)

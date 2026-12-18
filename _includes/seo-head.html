@@ -35,7 +35,7 @@
 {%- if page.robots contains 'noindex' -%}{%- assign has_twin = false -%}{%- endif -%}
 {%- if has_twin -%}
   {%- assign last_char = page.url | slice: -1, 1 -%}
-  {%- if last_char == '/' -%}{%- assign md_url = page.url | append: 'index.md' -%}{%- else -%}{%- assign md_url = page.url | append: '.md' -%}{%- endif -%}
+  {%- if last_char == '/' -%}{%- assign md_url = page.url | append: 'index.md' -%}{%- else -%}{%- assign md_url = page.url | prepend: '/md' | append: '.md' -%}{%- endif -%}
 {%- endif -%}
 
   <title>{{ seo_title | escape }}</title>
