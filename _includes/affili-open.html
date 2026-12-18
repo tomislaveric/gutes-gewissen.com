@@ -1,0 +1,15 @@
+{%- comment -%}
+  Opens a shop link. Shop URLs stay out of the HTML (data-affili, opened by
+  assets/js/link-masking.js) but the element acts as a link for keyboards and
+  screen readers. A page whose partner program ended (targetUrl "../") links
+  to its rubric with a plain internal link instead.
+  Params: url, label, rel. Close with {{ affili_close }}.
+{%- endcomment -%}
+{%- assign affili_url = include.url | strip -%}
+{%- if affili_url == '' or affili_url == '../' -%}
+<a href="/{{ page.categories[0] }}/" class="affili-internal text-reset text-decoration-none d-block">
+{%- assign affili_close = '</a>' -%}
+{%- else -%}
+<span class="affili" role="link" tabindex="0" data-affili="{{ affili_url | escape }}" aria-label="{{ include.label | escape }} (Werbelink, öffnet in neuem Tab)" rel="{{ include.rel | default: page.relType | default: 'sponsored' }}">
+{%- assign affili_close = '</span>' -%}
+{%- endif -%}

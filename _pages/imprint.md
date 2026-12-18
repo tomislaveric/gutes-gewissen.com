@@ -2,7 +2,7 @@
 title: Impressum
 layout: page
 permalink: impressum
-description: Das Impressum von gutes-gewissen.com
+description: "Impressum von gutes-gewissen.com: Betreiber, Anschrift und Kontakt zum Verzeichnis nachhaltiger Online-Shops."
 ---
 
 Tomislav Erić und Michael Rau<br>

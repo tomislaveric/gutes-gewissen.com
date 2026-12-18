@@ -7,26 +7,13 @@ websiteTitle: gutes-gewissen
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="{% if page.shortDescription %}{{ page.shortDescription }}{% else %}{{ page.description }}{% endif %}" />
-  <meta name="keywords" content="{{ page.tags | join: ', ' }}" />
-  {% if page.layout == 'site' %}
-  {% include open-graph.md type="product" %}
-  {% elsif page.layout == 'rubric' %}
-  {% include open-graph.md type="article" %}
-  {% else %}
-  {% include open-graph.md type="website" %}
-  {% endif %}
-
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+{% include seo-head.html %}
+  <meta name="theme-color" content="#28a745" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/assets/images/logo_v1_alpha.png" />
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-  <meta name="robots" content="{% if page.robots %}{{ page.robots }}{% else %}index, follow{% endif %}" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="stylesheet" href="/assets/fontawesome/css/font-awesome.min.css" />
-  <title>{% if page.seoTitle %}{{page.seoTitle}}{% else %}{{ page.title }}{% if page.slogan %} | {{ page.slogan }} {%
-    endif %}{% endif %}</title>
-  <link rel="stylesheet" href="/assets/css/theme.bootstrap_4.min.css">
+  <link rel="stylesheet" href="/assets/css/theme.bootstrap_4.min.css" />
 
   {% if jekyll.environment == "production" %}
        <!-- Matomo -->
@@ -45,53 +32,41 @@ websiteTitle: gutes-gewissen
        </script>
        <!-- End Matomo Code -->
   {% endif %}
-  {% if page.url == '/' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "{{ site.title }}",
-        "url": "{{ site.url }}",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "{{ site.url }}/search/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Organization",
-        "name": "{{ site.title }}",
-        "url": "{{ site.url }}",
-        "logo": "{{ site.url }}/assets/images/logo_v1_alpha.png",
-        "sameAs": ["https://twitter.com/{{ site.twitter_username }}"]
-      }
-    ]
-  }
-  </script>
-  {% endif %}
+{% include schema.html %}
 </head>
 
 <body>
+  <a class="sr-only sr-only-focusable" href="#main">Zum Inhalt springen</a>
+  <header>
   {% include header.md %}
+  </header>
+  <main id="main">
   {{ content }}
-  <footer id="footer">
-    <div class="container p-3 text-center">
-      <a class="btn btn-light btn-sm ml-1" href="https://twitter.com/gutes_gewissen" target="_blank">Besuche uns auf
-        Twitter</a>
-      <a class="btn btn-light btn-sm ml-1" href="/ueber-uns">Über uns</a>
-      <a class="btn btn-light btn-sm mr-1" href="/impressum">Impressum</a>
-      <a class="btn btn-light btn-sm ml-1" href="/datenschutz">Datenschutz</a>
+  </main>
+  <footer id="footer" class="border-top mt-4">
+    <div class="container p-3">
+      <nav aria-label="Rubriken" class="text-center small mb-2">
+        {% for rubric in site.rubrics %}<a class="mx-2 d-inline-block" href="{{ rubric.url }}">{{ rubric.title }}</a>{% endfor %}
+        <a class="mx-2 d-inline-block" href="/preisvergleich/oekostrom-und-oekogas-tarife/">Ökostrom-Tarifvergleich</a>
+      </nav>
+      <nav aria-label="Über gutes-gewissen.com" class="text-center">
+        <a class="btn btn-light btn-sm ml-1" href="/ueber-uns">Über uns</a>
+        <a class="btn btn-light btn-sm ml-1" href="/ueber-uns#wie-wir-shops-auswaehlen">Wie wir Shops auswählen</a>
+        <a class="btn btn-light btn-sm ml-1" href="/impressum">Impressum</a>
+        <a class="btn btn-light btn-sm ml-1" href="/datenschutz">Datenschutz</a>
+        <a class="btn btn-light btn-sm ml-1" href="https://twitter.com/gutes_gewissen" target="_blank" rel="noopener me">gutes-gewissen auf Twitter</a>
+      </nav>
     </div>
   </footer>
-  <script src="/assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
-  <script src="/assets/js/jquery.tablesorter.min.js" type="text/javascript"></script>
-  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
-  <script src="/assets/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
-  <script src="/assets/js/link-masking.js" type="text/javascript"></script>
-  <script src="/assets/js/scrolling.js" type="text/javascript"></script>
-  <script src="/assets/js/filter.js" type="text/javascript"></script>
+  <script src="/assets/js/jquery-3.6.0.min.js" defer></script>
+  <script src="/assets/js/jquery.tablesorter.min.js" defer></script>
+  <script src="/assets/js/popper.min.js" defer></script>
+  <script src="/assets/bootstrap/js/bootstrap.min.js" defer></script>
+  <script src="/assets/js/simple-jekyll-search.min.js" defer></script>
+  <script src="/assets/js/search-init.js" defer></script>
+  <script src="/assets/js/link-masking.js" defer></script>
+  <script src="/assets/js/scrolling.js" defer></script>
+  <script src="/assets/js/filter.js" defer></script>
 </body>
 
 </html>

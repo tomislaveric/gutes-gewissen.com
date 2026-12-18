@@ -1,3 +1,1 @@
-<span class='affili' data-affili='{{include.url}}' rel='sponsored'>
-    <a href="/gehezu/{{include.title}}">{{include.title}}</a>
-</span>
+{% include affili-open.html url=include.url label=include.title rel="sponsored" %}<span class="text-success">{{ include.title }}</span>{{ affili_close }}

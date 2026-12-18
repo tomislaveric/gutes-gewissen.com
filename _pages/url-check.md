@@ -2,6 +2,8 @@
 title: URLCHECK
 layout: base
 permalink: url-check
+robots: noindex, nofollow
+sitemap: false
 ---
 {% for post in site.posts %}
 {% raw %}

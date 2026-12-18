@@ -1,5 +1,6 @@
 ---
 layout: base
+seoTitle: "Nachhaltige & faire Online-Shops im Überblick | gutes-gewissen.com"
 title: Willkommen bei gutes-gewissen.com
 slogan: "Übersicht von Online-Shops und Produkten für das nachhaltige und faire Konsumieren"
 shortDescription: "Übersicht von Online-Shops und Produkten für das nachhaltige und faire Konsumieren"
@@ -9,7 +10,7 @@ tags: [Nachhaltigkeit, Naturprodukte, Fair-Trade, Made in Germany, Bio, Plastikf
 ---
 <div class="container py-4">
   <h1 class="h3">{{ page.title }}</h1>
-  <h2 class="lead text-muted">{{ page.slogan }}</h2>
+  <p class="lead text-muted">{{ page.slogan }}</p>
   <hr class="my-3">
       <div class="my-4">{{ page.description }}</div>
   <div class="row">
@@ -46,7 +47,7 @@ Die Präferenz für die lokalen, frischen und saisonalen Lebensmittel fördert e
 Die nachhaltigen Produkte sind oft hochwertiger und langlebiger, da sie unter der Berücksichtigung von den zahlreichen Umweltstandards hergestellt werden. Dies bedeutet weniger Abfall und eine geringere Notwendigkeit für Ersatzkäufe.
 <h3>Umweltschutz</h3>
 Das nachhaltige Konsumieren hilft dabei, die Ressourcen zu schonen, die Umweltbelastung zu reduzieren und die Biodiversität zu erhalten. Dies hat langfristig positive Auswirkungen auf das Ökosystem und das Klima.
-Ethische Bedenken
+<h3>Ethische Bedenken</h3>
 Viele Menschen fühlen sich besser dabei, die Produkte zu kaufen, die unter den fairen Arbeitsbedingungen hergestellt wurden und die soziale Verantwortung übernehmen. Das nachhaltige Konsumieren unterstützt so die ethischen Praktiken in der Wirtschaft.
 <h3>Bewusstsein und Bildung</h3>
 Das Praktizieren von dem nachhaltigen Konsum erfordert oft mehr Bewusstsein für die Herkunft von den Produkten, für die Produktionsmethoden und ihre Auswirkungen. Dies kann zu einer besseren Bildung und einem tieferen Verständnis für die Umweltfragen führen.

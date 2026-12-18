@@ -1,21 +1,12 @@
 ---
 layout: base
 ---
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "{{ page.title }}",
-  "description": "{{ page.shortDescription }}",
-  "url": "{{ site.url }}{{ page.url }}"
-}
-</script>
 <div class="container py-4">
+    {% include breadcrumbs.md %}
     <h1 class="h3">{{ page.title }} im Vergleich {{ 'now' | date: "%Y" }}</h1>
-    <h2 class="lead text-muted">{{ page.headline }}</h2>
+    <p class="lead text-muted">{{ page.headline }}</p>
     <hr class="my-3">
     <p>{{ page.description }}</p>
-    <aside>
     <div class="row">
             <div class="col-12 col-lg-9">
                     <section>
@@ -23,13 +14,10 @@ layout: base
                     {% include rubric-list.md rubric=page.title %}
                 </section>
                 </div>
-            <div class="col-lg-3">
-                    <section>
+            <aside class="col-lg-3" aria-label="Alle Rubriken">
                     <div class="sticky-top">
                         {% include right-sidebar.md rubric=page.slug%}
                     </div>
-                </section>
-                </div>
+            </aside>
     </div>
-    </aside>
 </div>

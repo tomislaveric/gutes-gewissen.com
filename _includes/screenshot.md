@@ -1,4 +1,6 @@
+{% if page.screenshot %}
 <h3>Die Website von {{ page.title }}</h3>
-<span class="affili" data-affili="{{ page.targetUrl }}" rel="{% if page.relType %}{{page.relType}}{% else %}nofollow{% endif %}">
-    <img src="{{ page.screenshot }}" class="img-fluid" alt="Website Vorschau von {{ page.title }}" />
-</span>
+{% include affili-open.html url=page.targetUrl label=page.title %}
+    <img src="{{ page.screenshot }}" class="img-fluid" alt="Screenshot der Website von {{ page.title }}" loading="lazy" decoding="async" />
+{{ affili_close }}
+{% endif %}

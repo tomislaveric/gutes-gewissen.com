@@ -1,0 +1,135 @@
+{%- comment -%}
+  schema.org JSON-LD for every page, as one @graph.
+  Every value passes through jsonify, so quotes in front matter cannot break it.
+  Only facts that are visible on the page go in here (no ratings).
+{%- endcomment -%}
+{%- assign page_url = page.url | prepend: site.url -%}
+{%- assign logo_url = site.logo | prepend: site.url -%}
+{%- assign page_desc = page.shortDescription | default: page.description | default: site.description | strip_html | normalize_whitespace | strip -%}
+{%- assign modified = page.last_modified_at | default: page.date | default: site.time -%}
+{%- if page.layout == 'site' -%}{%- assign page_type = 'ItemPage' -%}
+{%- elsif page.layout == 'rubric' -%}{%- assign page_type = 'CollectionPage' -%}
+{%- elsif page.url == '/ueber-uns' -%}{%- assign page_type = 'AboutPage' -%}
+{%- else -%}{%- assign page_type = 'WebPage' -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ site.url }}/",
+      "email": {{ site.email | jsonify }},
+      "logo": { "@type": "ImageObject", "url": "{{ logo_url }}" },
+      "sameAs": ["https://twitter.com/{{ site.twitter_username }}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ site.url }}/",
+      "description": {{ site.description | normalize_whitespace | strip | jsonify }},
+      "inLanguage": "de-DE",
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "{{ page_type }}",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": {{ page.seoTitle | default: page.title | default: site.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": "de-DE",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "dateModified": "{{ modified | date_to_xmlschema }}"
+      {%- if page.image %},
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ page.image | prepend: site.url }}" }
+      {%- endif %}
+      {%- if page.layout == 'site' or page.layout == 'rubric' or page.layout == 'comparison' %},
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" }
+      {%- endif %}
+      {%- if page.layout == 'site' %},
+      "mainEntity": { "@id": "{{ page_url }}#shop" }
+      {%- endif %}
+      {%- if page.layout == 'rubric' %},
+      "mainEntity": { "@id": "{{ page_url }}#shops" }
+      {%- endif %}
+    }
+{%- if page.layout == 'site' %},
+    {
+      "@type": "Article",
+      "@id": "{{ page_url }}#article",
+      "headline": {{ page.title | append: ': ' | append: page.slogan | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "image": "{{ page.image | prepend: site.url }}",
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ modified | date_to_xmlschema }}",
+      "inLanguage": "de-DE",
+      "articleSection": {{ page.rubric | jsonify }},
+      "keywords": {{ page.tags | join: ', ' | jsonify }},
+      "author": { "@type": "Person", "name": {{ page.author | default: site.author | jsonify }}, "url": "{{ site.url }}/ueber-uns" },
+      "publisher": { "@id": "{{ site.url }}/#organization" },
+      "mainEntityOfPage": { "@id": "{{ page_url }}#webpage" },
+      "about": { "@id": "{{ page_url }}#shop" }
+    },
+    {
+      "@type": "OnlineStore",
+      "@id": "{{ page_url }}#shop",
+      "name": {{ page.title | jsonify }},
+      "slogan": {{ page.slogan | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "logo": "{{ page.image | prepend: site.url }}"
+      {%- if page.shopUrl %},
+      "url": {{ page.shopUrl | jsonify }}
+      {%- endif %}
+      {%- if page.tags %},
+      "keywords": {{ page.tags | join: ', ' | jsonify }}
+      {%- endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Start", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ page.rubric | jsonify }}, "item": "{{ site.url }}/{{ page.categories[0] }}/" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
+      ]
+    }
+{%- elsif page.layout == 'rubric' %},
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shops",
+      "name": {{ page.title | prepend: 'Nachhaltige Online-Shops: ' | jsonify }},
+      "itemListElement": [
+      {%- assign position = 0 -%}
+      {%- for post in site.posts -%}
+        {%- if post.rubric contains page.title -%}
+          {%- assign position = position | plus: 1 -%}
+          {%- if position > 1 %},{% endif %}
+        { "@type": "ListItem", "position": {{ position }}, "name": {{ post.title | jsonify }}, "url": "{{ post.url | prepend: site.url }}" }
+        {%- endif -%}
+      {%- endfor %}
+      ],
+      "numberOfItems": {{ position }}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Start", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }} }
+      ]
+    }
+{%- elsif page.layout == 'comparison' %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Start", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | append: ' im Vergleich' | jsonify }} }
+      ]
+    }
+{%- endif %}
+  ]
+}
+</script>

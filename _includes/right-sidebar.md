@@ -1,6 +1,6 @@
 <ul class="list-group">
 <li class="list-group-item d-flex justify-content-between align-items-center">
-<h4>Rubriken</h4>
+<p class="h5 mb-0">Rubriken</p>
 <span class="badge badge-secondary badge-pill">{{ site.posts.size }}</span>
 </li>
 </ul>

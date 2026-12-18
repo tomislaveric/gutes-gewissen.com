@@ -1,5 +1,6 @@
 ---
 author: Tomislav
+seoTitle: "Natural Food Shop: Ökologische Lebensmittel & Nahrungsergänzung"
 title: Natural Food Shop
 slogan: Ökologische Lebensmittel und natürliche Nahrungsergänzungsmittel
 targetUrl: https://www.awin1.com/cread.php?awinmid=21874&awinaffid=731132

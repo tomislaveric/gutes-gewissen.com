@@ -1,5 +1,6 @@
 ---
 author: Michael
+seoTitle: "PureNature: Vegane, nachhaltige Produkte für Allergiker"
 title: PureNature
 slogan: Spezialist für vegane nachhaltige Produkte und für Allergiker
 targetUrl: https://www.awin1.com/cread.php?awinmid=129197&awinaffid=731132

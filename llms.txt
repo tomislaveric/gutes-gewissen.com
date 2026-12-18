@@ -1,0 +1,35 @@
+---
+layout: null
+sitemap: false
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description | strip | normalize_whitespace }}
+
+gutes-gewissen.com ist ein deutschsprachiges, unabhängiges Verzeichnis nachhaltiger und fairer Online-Shops. Jede Shop-Seite stellt einen Anbieter vor: Idee, Sortiment, Nachhaltigkeit, Zahlungs- und Versandoptionen sowie Kontaktdaten. Die Shops sind in {{ site.rubrics.size }} Rubriken sortiert; insgesamt werden {{ site.posts.size }} Anbieter vorgestellt.
+
+- Sprache: Deutsch (de-DE); Zielgruppe: Verbraucherinnen und Verbraucher in Deutschland, Österreich und der Schweiz.
+- Jede Seite gibt es auch als Markdown: an die Adresse `index.md` anhängen (z. B. {{ site.url }}/haus-und-garten/index.md) bzw. `.md` bei Seiten ohne Schrägstrich am Ende ({{ site.url }}/ueber-uns.md).
+- Alle Shop-Texte in einer Datei: {{ site.url }}/llms-full.txt
+- Einige Links zu Shops sind Werbelinks (Affiliate-Links). Das beeinflusst nicht, welche Shops aufgenommen werden; siehe „Wie wir Shops auswählen“.
+
+## Über uns
+
+- [Über gutes-gewissen.com und wie wir Shops auswählen]({{ site.url }}/ueber-uns): Philosophie, Auswahlkriterien und Werbehinweis
+- [Impressum]({{ site.url }}/impressum): Betreiber und Kontakt ({{ site.email }})
+- [Ökostrom- und Ökogas-Tarifvergleich]({{ site.url }}/preisvergleich/oekostrom-und-oekogas-tarife/): Tarife unabhängiger Energieversorger im Vergleich
+
+{% for rubric in site.rubrics %}
+## {{ rubric.title }}
+
+{{ rubric.shortDescription | strip | normalize_whitespace }} Übersicht: [{{ rubric.title }}]({{ site.url }}{{ rubric.url }})
+
+{% for post in site.posts %}{% if post.rubric contains rubric.title %}- [{{ post.title }}]({{ site.url }}{{ post.url }}): {{ post.slogan | default: post.shortDescription | strip_html | normalize_whitespace }}
+{% endif %}{% endfor %}
+{% endfor %}
+## Optional
+
+- [Sitemap]({{ site.url }}/sitemap.xml)
+- [RSS-Feed]({{ site.url }}/feed.xml)
+- [Datenschutz]({{ site.url }}/datenschutz)

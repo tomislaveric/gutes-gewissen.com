@@ -19,9 +19,13 @@ description: >- # this means to ignore newlines until "baseurl:"
   Wir haben es uns zur Aufgabe gemacht, Unternehmen besonders hervorzuheben, die viel Wert auf Nachhaltigkeit, Qualität und Naturschutz legen. 
   Wir schaffen Transparenz und zeigen, dass Konsum nicht immer auch schädlich für unsere Umwelt ist!
 baseurl: '' # the subpath of your site, e.g. /blog
-url: 'https://gutes-gewissen.com' # the base hostname & protocol for your site, e.g. http://example.com
+url: 'https://www.gutes-gewissen.com' # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: gutes_gewissen
 logo: /assets/images/logo_v1_alpha.png
+image: /assets/images/logo_v1_alpha.png
+lang: de
+locale: de_DE
+author: Tomislav
 
 sass:
   sass_dir: assets/css
@@ -31,8 +35,8 @@ markdown: kramdown
 theme: minima
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-last-modified-at
 
 collections:
   rubrics:
@@ -55,6 +59,16 @@ defaults:
     values:
       layout: "site"
       permalink: /:categories/:title/
+  -
+    scope:
+      path: "admin"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "170841a0070c803.html"
+    values:
+      sitemap: false
 # Deployment tooling and local drafts are never published.
 exclude:
   - scripts

@@ -1,100 +1,67 @@
 ---
 layout: base
 ---
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/",
-  "@type": "Product",
-  "name": "{{ page.title }}",
-  "image": "{{ site.url }}{{ page.image }}",
-  "description": "{{ page.description }}",
-  "url": "{{ page.targetUrl }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "review": {
-    "@type": "Review",
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": "5",
-      "bestRating": "5"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "{{ page.author }}"
-    }
-  },
-  "brand": {
-    "@type": "Brand",
-    "name": "{{ page.title }}"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Start", "item": "{{ site.url }}/" },
-    { "@type": "ListItem", "position": 2, "name": "{{ page.rubric }}", "item": "{{ site.url }}/{{ page.categories[0] }}/" },
-    { "@type": "ListItem", "position": 3, "name": "{{ page.title }}" }
-  ]
-}
-</script>
+{%- if page.targetUrl contains '../' -%}
+  {%- assign partner_ended = true -%}
+  {%- assign content_default = 'Ähnliche Shops in der Rubrik ' | append: page.rubric -%}
+  {%- assign sidebar_default = content_default -%}
+{%- else -%}
+  {%- assign partner_ended = false -%}
+  {%- assign content_default = 'Website von ' | append: page.title | append: ' besuchen!' -%}
+  {%- assign sidebar_default = 'Gehe zum ' | append: page.title | append: ' Shop' -%}
+{%- endif -%}
+{%- assign modified = page.last_modified_at | default: page.date -%}
 <article>
 <div class="container">
     <div class="row">
 {% include breadcrumbs.md %}
 </div>
 <div class="row">
-        <div class="col-lg-9
-         col-sm-12 mt-2">
+        <div class="col-lg-9 col-sm-12 mt-2">
             <div>
-                {% if page.slogan %}
                 <h1 class="h2">{{ page.title }}</h1>
-                <h2 class="text-muted h5">{{ page.slogan }}</h2>
-                {% else %}
-                <h1 class="h2">{{ page.title }}</h1>
-                {% endif %}
+                {% if page.slogan %}<p class="text-muted h5">{{ page.slogan }}</p>{% endif %}
+                <p class="small text-muted">
+                    Von <a href="/ueber-uns" rel="author">{{ page.author | default: site.author }}</a>
+                    · Veröffentlicht <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+                    · Zuletzt aktualisiert <time datetime="{{ modified | date_to_xmlschema }}">{{ modified | date: "%d.%m.%Y" }}</time>
+                </p>
                 <p>{{ page.shortDescription }} {{ page.description }}</p>
-                <span id="productCta" class="affili" data-affili="{{ page.targetUrl }}" rel="{% if page.relType %}{{page.relType}}{% else %}sponsored{% endif %}">
+                <div id="productCta">
+                {% include affili-open.html url=page.targetUrl label=page.title %}
                 {% if page.highlight %}
-                <div class="alert alert-success text-center" role="alert">
+                <div class="alert alert-success text-center" role="note">
                     {{ page.highlight }}
                 </div>
                 {% endif %}
-                {% if page.contentButtonText %}
                     <div class="btn btn-outline-success mb-4 w-100">
-                        {{ page.contentButtonText }}
+                        {{ page.contentButtonText | default: content_default }}
                     </div>
-                {% else %}
-                    <div class="btn btn-outline-success mb-4 w-100">
-                        Website von {{ page.title }} besuchen!
-                    </div>
-                {% endif %}
-                </span>
+                {{ affili_close }}
+                </div>
             </div>
             <div class="align-items-center">
                 {{ content }}
             </div>
+            {% unless partner_ended %}
+            <p class="small text-muted border-top pt-2 mt-4" id="werbehinweis">
+                <strong>Werbehinweis:</strong> Die Schaltflächen zu {{ page.title }} sind Werbelinks (Affiliate-Links).
+                Kaufst du darüber ein, erhalten wir unter Umständen eine kleine Provision. Für dich ändert sich am Preis nichts,
+                und auf unsere Auswahl hat das keinen Einfluss. <a href="/ueber-uns#wie-wir-shops-auswaehlen">Wie wir Shops auswählen</a>
+            </p>
+            {% endunless %}
         </div>
-        <div class="col-lg-3 col-sm-12">
-            <span class="affili" data-affili="{{ page.targetUrl }}" rel="{% if page.relType %}{{page.relType}}{% else %}sponsored{% endif %}">
+        <aside class="col-lg-3 col-sm-12" aria-label="Fakten zu {{ page.title }}">
+            {% include affili-open.html url=page.targetUrl label=page.title %}
                 <div class="text-center mb-3">
                     <div>
-                        <img class="img-fluid mt-4" loading="lazy" src="{{ page.image }}" alt="{{ page.title }} Logo" />
+                        <img class="img-fluid mt-4" src="{{ page.image }}" alt="{{ page.title }} Logo" decoding="async" />
                     </div>
-                    {% if page.sidebarButtonText %}
                     <div class="btn btn-success mt-4 mb-3">
-                        {{ page.sidebarButtonText }}
+                        {{ page.sidebarButtonText | default: sidebar_default }}
                     </div>
-                    {% else %}
-                    <div class="btn btn-success mt-4 mb-3">
-                        Gehe zum {{ page.title }} Shop
-                    </div>
-                    {% endif %}
                 </div>
-            </span>
-            <aside>
+            {{ affili_close }}
             {% for element in page.affiliateElements %}
             {% assign title = element[0] %}
             {% assign url = element[1] %}
@@ -132,8 +99,7 @@ layout: base
             {% include media.md media=page.media %}
             </section>
             {% endif %}
-            </aside>
-        </div>
+        </aside>
     </div>
 </div>
 </article>

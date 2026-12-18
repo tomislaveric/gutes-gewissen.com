@@ -2,23 +2,30 @@
 # Same as the production .htaccess, minus the www redirect (which would send
 # visitors to www.dev.gutes-gewissen.com) and with search indexing blocked.
 
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .txt .md .xml .json .css .js
+AddType text/markdown .md
+AddType text/plain .txt
+
+ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html
+
 <IfModule mod_headers.c>
     Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
 
 <IfModule mod_rewrite.c>
-    ErrorDocument 404 /
-    ErrorDocument 500 /
-
     RewriteEngine On
     RewriteBase /
 
-    AddHandler x-mapp-php6 .php3 .php4 .php .phtml
+    RewriteCond %{THE_REQUEST} \s/(ueber-uns|impressum|datenschutz)\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /_site/index.php [L]
-
-    Redirect 301 "/oekostrom-und-oekogas/greenpeace-energy/" "/oekostrom-und-oekogas/green-planet-energy/"
-    Redirect 301 "/secondhand-und-upcycling/roadside-vintage/" "/secondhand-und-upcycling/"
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
+
+Redirect 301 "/oekostrom-und-oekogas/greenpeace-energy/" "/oekostrom-und-oekogas/green-planet-energy/"
+Redirect 301 "/secondhand-und-upcycling/roadside-vintage/" "/secondhand-und-upcycling/"

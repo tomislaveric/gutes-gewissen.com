@@ -27,9 +27,9 @@ end
 gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem "bigdecimal"
 
-# SEO plugin https://github.com/jekyll/jekyll-seo-tag
-gem 'jekyll-seo-tag'
 gem 'jekyll-sitemap'
+# Real "last modified" dates from git, for schema.org dateModified and the sitemap.
+gem 'jekyll-last-modified-at'
 
 source "https://rubygems.org"
 
