@@ -1,0 +1,95 @@
+name: Release on issue close
+
+# Closing a content issue (label `quali` or `publish`) as "completed" ships
+# everything on develop to production: develop is merged into master, master is
+# deployed to www.gutes-gewissen.com, and develop is synced back to master.
+# Closing as "not planned" ships nothing.
+# Pushes made with GITHUB_TOKEN don't trigger other workflows, so the prod
+# deploy is started explicitly (workflow_dispatch is allowed).
+
+on:
+  issues:
+    types: [closed]
+
+concurrency:
+  group: release-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  release:
+    if: >-
+      github.event.issue.state_reason == 'completed' &&
+      (contains(github.event.issue.labels.*.name, 'quali') ||
+       contains(github.event.issue.labels.*.name, 'publish'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ACTOR: ${{ github.actor }}
+    steps:
+      - name: Require write access
+        run: |
+          set -euo pipefail
+          perm="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" -q .permission)"
+          echo "$ACTOR has $perm"
+          case "$perm" in
+            admin|maintain|write) ;;
+            *) echo "::error::$ACTOR may not release to production"; exit 1 ;;
+          esac
+
+      - name: Check out master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Merge develop into master
+        id: merge
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin develop
+
+          commits="$(git log --oneline --no-merges master..origin/develop)"
+          if [[ -z "$commits" ]]; then
+            echo "Nothing on develop that master doesn't have."
+            echo "shipped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          { echo "commits<<EOF"; echo "$commits"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+
+          if ! git merge --ff-only origin/develop 2>/dev/null; then
+            git merge --no-ff origin/develop -m "Release develop to production (#${ISSUE})"
+          fi
+          git push origin master
+          # Keep develop identical to master (e.g. after Dependabot merges on master).
+          git push origin master:develop
+          echo "shipped=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy prod
+        if: steps.merge.outputs.shipped == 'true'
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref master -f target=prod
+
+      - name: Comment on the issue
+        env:
+          SHIPPED: ${{ steps.merge.outputs.shipped }}
+          COMMITS: ${{ steps.merge.outputs.commits }}
+        run: |
+          set -euo pipefail
+          if [[ "$SHIPPED" == "true" ]]; then
+            body="Merged \`develop\` into \`master\` and started the production deploy to https://www.gutes-gewissen.com.
+
+          Shipped commits:
+          \`\`\`
+          ${COMMITS}
+          \`\`\`"
+          else
+            body="\`master\` already contains everything on \`develop\`; nothing to ship."
+          fi
+          gh issue comment "$ISSUE" --body "$body"

@@ -1,21 +1,20 @@
 name: Quali-Check
-description: Shop-Seite anpassen, z. B. wenn ein Partnerprogramm endet. Der Content-Agent merged nach develop.
+description: Eine oder mehrere Shop-Seiten anpassen, z. B. wenn ein Partnerprogramm endet. Der Content-Agent merged nach develop.
 title: "Quali: "
 labels: [quali]
 body:
-  - type: input
-    id: url
-    attributes:
-      label: URL
-      placeholder: https://gutes-gewissen.com/haus-und-garten/atisan/
-    validations:
-      required: true
   - type: textarea
-    id: instructions
+    id: checks
     attributes:
-      label: Anweisungen
+      label: Quali-Checks
+      description: >-
+        Pro Seite die URL und darunter die Anweisung. Mehrere Seiten durch eine
+        Leerzeile trennen.
       placeholder: |
+        https://gutes-gewissen.com/haus-und-garten/atisan/
         partnerprogramm beendet, button-link auf kategorie, text-link entfernen
-        oder: partnerprogramm beendet, button-link auf kategorie, textlink ändern in "https://…"
+
+        https://gutes-gewissen.com/mode-und-kleidung/fafigo/
+        partnerprogramm beendet, button-link auf kategorie, textlink ändern in "https://www.fafigo.de/pages/uber-uns"
     validations:
       required: true

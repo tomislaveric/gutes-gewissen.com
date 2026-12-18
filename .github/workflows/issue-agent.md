@@ -87,14 +87,20 @@ The issue's labels decide what you do (this run was triggered by adding
 `quali` or `publish`).
 
 - `quali` → read `.claude/skills/quali-check/SKILL.md` and follow it.
-  The issue body carries the shop URL and the instructions (same format as the
-  skill's `#quali <URL>` trigger).
+  The issue description holds one or more quali checks. Each check is a page
+  URL followed by its instruction line(s) (same format as the skill's
+  `#quali <URL>` trigger); checks are separated by blank lines, and the text may
+  also be free-form, so read it carefully. Apply the skill to **every** page
+  listed, each with its own instructions, all in one pull request.
 - `publish` → read `.claude/skills/publish-content/SKILL.md` and follow its
   "From a GitHub issue" section. The markdown and the images are in the issue.
 
 If the issue has both labels, or the issue does not contain what the skill
 needs (e.g. no URL, no instructions, missing logo or screenshot), do not guess:
 add a comment on the issue that says exactly what is missing, and stop.
+For several quali checks: if only some are unclear (e.g. a URL that matches no
+page), do the clear ones and list the skipped ones with the reason in your
+comment and the PR body.
 
 ## Rules that override the skills
 
@@ -110,8 +116,9 @@ add a comment on the issue that says exactly what is missing, and stop.
 
 1. Create the pull request with
    - title: `quali check for <title>` (quali) or `publish <title>` (publish),
-     where `<title>` is the page's frontmatter `title`
-   - body: a short list of what you changed, and `Closes #${{ github.event.issue.number }}`
+     where `<title>` is the page's frontmatter `title`; for several pages,
+     join the titles with `, ` (e.g. `quali check for atisan, fafigo`)
+   - body: a short list of what you changed per page, and `Closes #${{ github.event.issue.number }}`
 2. Comment on the issue: one or two sentences on what you changed and that the
    PR will be merged into `develop` and deployed to https://dev.gutes-gewissen.com
    automatically once the build passes.

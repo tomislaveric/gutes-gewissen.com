@@ -80,13 +80,16 @@ jobs:
       - name: Merge into develop
         run: gh pr merge "$PR_NUMBER" --squash --delete-branch
 
-      # "Closes #N" only auto-closes on the default branch, so close it here.
-      - name: Close linked issue
+      # The issue stays open: closing it (as completed) ships develop to prod,
+      # see release-on-close.yml.
+      - name: Tell the linked issue it is on dev
         run: |
           set -euo pipefail
           issue="$(gh pr view "$PR_NUMBER" --json body -q .body | grep -oiE '(closes|fixes|resolves) #[0-9]+' | head -1 | grep -oE '[0-9]+' || true)"
           if [[ -n "$issue" ]]; then
-            gh issue close "$issue" --comment "Merged in #$PR_NUMBER into develop; deploying to https://dev.gutes-gewissen.com."
+            gh issue comment "$issue" --body "Merged in #$PR_NUMBER into \`develop\` and deploying to https://dev.gutes-gewissen.com (live in about a minute).
+
+          Check it there. **Close this issue as completed** to merge \`develop\` into \`master\` and deploy to https://www.gutes-gewissen.com. Close as *not planned* to ship nothing."
           fi
 
   deploy:

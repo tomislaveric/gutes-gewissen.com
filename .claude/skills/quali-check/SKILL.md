@@ -24,6 +24,10 @@ partnerprogramm beendet, button-link auf kategorie, text-link entfernen
 partnerprogramm beendet, button-link auf kategorie, textlink ändern in "https://www.fafigo.de/pages/uber-uns"
 ```
 
+### Several pages at once
+
+A request (or a GitHub issue labeled `quali`) can list several pages: each URL followed by its instructions, separated by blank lines. Run steps 1–4 for every page with its own instructions, then do the post-processing once for all of them.
+
 ---
 
 ## Steps
