@@ -48,6 +48,9 @@ collections:
   comparisons:
     permalink: /preisvergleich/:title/
     output: true
+  guides:
+    permalink: /ratgeber/:title/
+    output: true
   pages:
     output: true
 

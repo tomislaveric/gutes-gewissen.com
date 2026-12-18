@@ -24,6 +24,11 @@
             </ul>
             <ul class="navbar-nav">
                 <li>
+                    <a href="/ratgeber/" class="nav-link">
+                        Ratgeber
+                    </a>
+                </li>
+                <li>
                     <a href="/ueber-uns" class="nav-link">
                         Über uns
                     </a>

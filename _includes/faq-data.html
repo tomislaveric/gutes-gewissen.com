@@ -1,0 +1,57 @@
+{%- comment -%}
+  Builds the questions and answers for a page into faq_q / faq_a (same index).
+  Used by _includes/faq.md (visible block) and _includes/schema.html (FAQPage),
+  so the structured data always matches what is shown on the page.
+  - Pages with a `faq:` list in front matter ({q, a} items) use that list.
+  - Shop pages (layout site) get questions built from their own front matter:
+    sustainability, Kauf auf Rechnung, payment methods, shipping, alternatives.
+{%- endcomment -%}
+{%- assign faq_q = "" | split: "" -%}
+{%- assign faq_a = "" | split: "" -%}
+{%- if page.faq -%}
+  {%- for item in page.faq -%}
+    {%- assign faq_q = faq_q | push: item.q -%}
+    {%- assign faq_a = faq_a | push: item.a -%}
+  {%- endfor -%}
+{%- elsif page.layout == 'site' -%}
+  {%- assign shop = page.title -%}
+  {%- assign checked = page.last_modified_at | default: page.date | date: "%d.%m.%Y" -%}
+
+  {%- capture a -%}{{ page.shortDescription | strip }} Wir führen {{ shop }} in der Rubrik {{ page.rubric }}{% if page.tags %}; Schwerpunkte: {% for t in page.tags limit: 6 %}{{ t | replace: '-', ' ' | strip }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}.{%- endcapture -%}
+  {%- capture q -%}Ist {{ shop }} nachhaltig?{%- endcapture -%}
+    {%- assign faq_q = faq_q | push: q -%}
+  {%- assign faq_a = faq_a | push: a -%}
+
+  {%- if page.payments and page.payments.size > 0 -%}
+    {%- assign invoice = "" | split: "" -%}
+    {%- for p in page.payments -%}{%- if p contains 'Rechnung' -%}{%- assign invoice = invoice | push: p -%}{%- endif -%}{%- endfor -%}
+    {%- capture a -%}{% if invoice.size > 0 %}Ja. Laut unserer Recherche (Stand {{ checked }}) ist bei {{ shop }} Kauf auf Rechnung möglich ({{ invoice | join: ', ' }}).{% else %}Nach unserer Recherche (Stand {{ checked }}) nicht. Bei {{ shop }} kannst du mit {{ page.payments | join: ', ' }} bezahlen.{% endif %}{%- endcapture -%}
+    {%- capture q -%}Kann ich bei {{ shop }} auf Rechnung bestellen?{%- endcapture -%}
+    {%- assign faq_q = faq_q | push: q -%}
+    {%- assign faq_a = faq_a | push: a -%}
+    {%- capture a -%}{{ shop }} bietet folgende Zahlungsarten an: {{ page.payments | join: ', ' }} (Stand {{ checked }}).{%- endcapture -%}
+    {%- capture q -%}Welche Zahlungsarten gibt es bei {{ shop }}?{%- endcapture -%}
+    {%- assign faq_q = faq_q | push: q -%}
+    {%- assign faq_a = faq_a | push: a -%}
+  {%- endif -%}
+
+  {%- if page.shippings and page.shippings.size > 0 -%}
+    {%- capture a -%}{% for s in page.shippings %}{{ s | strip }}{% unless forloop.last %}; {% endunless %}{% endfor %} (Stand {{ checked }}).{%- endcapture -%}
+    {%- capture q -%}Was kostet der Versand bei {{ shop }}?{%- endcapture -%}
+    {%- assign faq_q = faq_q | push: q -%}
+    {%- assign faq_a = faq_a | push: a -%}
+  {%- endif -%}
+
+  {%- assign category = page.categories[0] -%}
+  {%- assign same = site.posts | where: "categories", category -%}
+  {%- assign alt_names = "" | split: "" -%}
+  {%- for post in same -%}
+    {%- unless post.title == page.title or post.targetUrl contains '../' -%}{%- assign alt_names = alt_names | push: post.title -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- if alt_names.size > 0 -%}
+    {%- capture a -%}Ähnliche nachhaltige Shops in der Rubrik {{ page.rubric }} sind zum Beispiel {% for n in alt_names limit: 5 %}{{ n }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{%- endcapture -%}
+    {%- capture q -%}Welche Alternativen zu {{ shop }} gibt es?{%- endcapture -%}
+    {%- assign faq_q = faq_q | push: q -%}
+    {%- assign faq_a = faq_a | push: a -%}
+  {%- endif -%}
+{%- endif -%}
