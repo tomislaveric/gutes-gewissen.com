@@ -1,0 +1,24 @@
+{%- comment -%}
+  Works out a shop's short buying facts from its front matter. Prints
+  nothing; sets sf_fact_ship, sf_fact_pay, sf_gratis and sf_rechnung.
+  Params: shippings, payments.
+{%- endcomment -%}
+{%- assign sf_fact_ship = nil -%}
+{%- assign sf_gratis = false -%}
+{%- for s in include.shippings -%}
+  {%- assign sd = s | downcase -%}
+  {%- if sd contains 'kostenlos' or sd contains 'kostenfrei' or sd contains 'gratis' or sd contains 'versandkostenfrei' -%}
+    {%- assign sf_fact_ship = s -%}
+    {%- unless sd contains 'retour' or sd contains 'rücksend' or sd contains 'rückversand' or sd contains 'stoffprobe' -%}{%- assign sf_gratis = true -%}{%- endunless -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- unless sf_fact_ship -%}{%- assign sf_fact_ship = include.shippings | first -%}{%- endunless -%}
+{%- assign sf_pays = include.payments | join: '|' -%}
+{%- if sf_pays contains 'Rechnung' -%}
+  {%- assign sf_rechnung = true -%}
+  {%- assign sf_fact_pay = 'Kauf auf Rechnung möglich' -%}
+{%- else -%}
+  {%- assign sf_rechnung = false -%}
+  {%- assign sf_fact_pay = include.payments | slice: 0, 3 | join: ', ' -%}
+{%- endif -%}

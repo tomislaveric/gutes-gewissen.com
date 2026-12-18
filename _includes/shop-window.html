@@ -1,0 +1,22 @@
+{%- comment -%}
+  A shop's website screenshot framed as a browser window ("Schaufenster").
+  Uses the 960px copy in /assets/images/screenshots/w960/ and falls back to
+  the shop logo when no screenshot file exists.
+  Params: shot, logo, label (text in the window bar), go (badge text,
+  optional), closed (true: greyed out), eager (true: no lazy loading).
+  Wrap it in affili-open.html to make it a shop link.
+{%- endcomment -%}
+{%- unless sf_shots -%}
+  {%- assign sf_shots = site.static_files | where_exp: "f", "f.path contains '/screenshots/w960/'" | map: "path" | join: '|' | prepend: '|' | append: '|' -%}
+{%- endunless -%}
+{%- assign sw_src = include.shot | replace: '/screenshots/', '/screenshots/w960/' -%}
+{%- assign sw_key = '|' | append: sw_src | append: '|' -%}
+<div class="sf-window{% if include.closed %} is-closed{% endif %}" aria-hidden="true">
+  <div class="sf-window-bar"><i></i><i></i><i></i><span>{{ include.label }}</span></div>
+  {%- if sf_shots contains sw_key %}
+  <img src="{{ sw_src }}" alt="" {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" width="960" height="600" />
+  {%- else %}
+  <img class="sf-logo-fallback" src="{{ include.logo }}" alt="" loading="lazy" decoding="async" />
+  {%- endif %}
+  {%- if include.go %}<span class="sf-window-go">{{ include.go }}</span>{% endif %}
+</div>

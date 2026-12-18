@@ -1,0 +1,11 @@
+{%- comment -%}
+  Filter buttons for the shop cards in the next [data-filter-grid].
+  They only hide cards in the browser (assets/js/shop-filter.js);
+  the HTML keeps every card.
+{%- endcomment -%}
+<div class="sf-filters" data-shop-filters hidden>
+  <button type="button" data-filter="" aria-pressed="true">Alle aktiven Shops</button>
+  <button type="button" data-filter="rechnung" aria-pressed="false">Kauf auf Rechnung</button>
+  <button type="button" data-filter="gratis" aria-pressed="false">Gratis Versand</button>
+</div>
+<p class="sf-filter-count" data-filter-count aria-live="polite" hidden></p>

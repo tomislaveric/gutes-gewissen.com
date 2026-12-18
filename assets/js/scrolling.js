@@ -1,19 +1,14 @@
-$(document).ready(function () {
-    $('#ctaBar').hide();
-});
-
-$(window).scroll(function () {
-    if (!$('#productCta').length) { return; }
-
-    if ($(this).scrollTop() > $('#productCta').offset().top) {
-        $('#ctaBar').slideDown();
-        var ctaBarHeight = $('#ctaBar').height();
-        $('#footer').css("margin-bottom", ctaBarHeight + 'px');
-    } else {
-        $('#ctaBar').slideUp();
-    }
-});
-
-function reachedEnd() {
-    return ($(window).innerHeight() - window.innerHeight) <= window.scrollY;
-}
+// Shows the sticky shop bar (#ctaBar) once the first shop button (#productCta)
+// has scrolled out of view above, and hides it again when scrolling back up.
+(function () {
+    var bar = document.getElementById('ctaBar');
+    var anchor = document.getElementById('productCta') || document.querySelector('.sf-shop-hero');
+    if (!bar || !anchor || !('IntersectionObserver' in window)) { return; }
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            var above = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+            bar.classList.toggle('is-visible', above);
+        });
+    });
+    observer.observe(anchor);
+})();

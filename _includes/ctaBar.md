@@ -1,28 +1,13 @@
-{% if page.targetUrl contains '../' %}{% assign cta_default = 'Ähnliche Shops in der Rubrik ' | append: page.rubric %}{% else %}{% assign cta_default = page.title | append: ' besuchen!' %}{% endif %}
-<div id="ctaBar" class="fixed-bottom border-top">
-    <div class="container bg-white">
-        {% include affili-open.html url=page.targetUrl label=page.title %}
-            <div class="col d-lg-none py-2">
-                <div class="text-center">
-                    <div class="btn btn-success">
-                        {{ page.ctaButtonText | default: cta_default }}
-                    </div>
-                </div>
-            </div>
-            <div class="d-none d-lg-block">
-                <div class="row py-2 align-items-center">
-                    <div class="col-auto">
-                        <img src="{{page.image}}" alt="" class="img-cta-bar d-none d-lg-block" loading="lazy" decoding="async" />
-                    </div>
-                    <div class="col-auto">
-                        <p class="h5">{{page.title}}</p>
-                        <p>{{page.slogan}}</p>
-                        <div class="btn btn-success">
-                            {{ page.ctaButtonText | default: cta_default }}
-                        </div>
-                    </div>
-                </div>
-            </div>
+{% if page.targetUrl contains '../' %}{% assign cta_default = 'Ähnliche Shops in der Rubrik ' | append: page.rubric %}{% else %}{% assign cta_default = 'Zum Shop von ' | append: page.title %}{% endif %}
+<div id="ctaBar">
+    <div class="container sf-bar">
+        <img src="{{ page.image }}" alt="" class="sf-bar-img d-none d-sm-block" loading="lazy" decoding="async" />
+        <div class="sf-bar-text">
+            <p class="sf-bar-name">{{ page.title }}</p>
+            <p class="sf-bar-slogan d-none d-md-block">{{ page.slogan }}</p>
+        </div>
+        {% include affili-open.html url=page.targetUrl label=page.title cta="sticky-bar" %}
+            <span class="sf-btn"><span class="d-none d-md-inline">{{ page.ctaButtonText | default: cta_default }}</span><span class="d-md-none">{% if page.targetUrl contains '../' %}Ähnliche Shops{% else %}Zum Shop{% endif %}</span></span>
         {{ affili_close }}
     </div>
 </div>

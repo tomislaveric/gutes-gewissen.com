@@ -8,16 +8,37 @@ description: "Die Nachhaltigkeit, der Natur- und Umweltschutz sowie die fairen A
 Solltest Du weitere empfehlenswerte Produkte oder Hersteller kennen, die den hohen Ansprüchen für den nachhaltigen Konsum genügen, so gebe uns doch gern Bescheid!"
 tags: [Nachhaltigkeit, Naturprodukte, Fair-Trade, Made in Germany, Bio, Plastikfrei, Vegan, Ökologisch, Umweltbewusst]
 ---
-<div class="container py-4">
-  <h1 class="h3">{{ page.title }}</h1>
-  <p class="lead text-muted">{{ page.slogan }}</p>
-  <hr class="my-3">
-      <div class="my-4">{{ page.description }}</div>
-  <div class="row">
-    <div class="col-12 col-lg-9">
+{%- assign home_active = site.posts | where_exp: "p", "p.targetUrl != '../'" -%}
+<div class="sf-band sf-home-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5">
+        <h1 class="sf-title sf-title-sm">{{ page.title }}</h1>
+        <p class="sf-slogan">{{ page.slogan }}</p>
+        <div class="sf-stats" aria-hidden="true"><div><b>{{ site.posts.size }}</b><span>Shops vorgestellt</span></div><div><b>{{ site.rubrics.size }}</b><span>Rubriken</span></div><div><b>{{ site.guides.size }}</b><span>Ratgeber</span></div></div>
+        <a class="sf-btn-ghost" href="#shops">Shops ansehen</a>
+      </div>
+      <div class="col-lg-7 d-none d-lg-block">
+        <div class="sf-wall">
+          {%- for post in home_active limit: 3 %}
+          {% include affili-open.html url=post.targetUrl label=post.title cta="home-wall" %}{% if forloop.last %}{% assign wall_go = 'Zum Shop von ' | append: post.title %}{% else %}{% assign wall_go = nil %}{% endif %}{% include shop-window.html shot=post.screenshot logo=post.image label=post.title go=wall_go eager=true %}{{ affili_close }}
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+    {% include shop-filters.html %}
+  </div>
+</div>
+<div class="container sf-reading">
+      <div class="sf-home-text">{{ page.description }}</div>
+  <div>
+    <div id="shops">
+      <div class="sf-grid" data-filter-grid>
       {% for post in site.posts %}
         {% include company-list-element.md content=post %}
       {% endfor %}
+      </div>
+<div class="sf-article sf-home-text">
 <h2>Was ist nachhaltiges Konsumieren?</h2>
 Das nachhaltige Konsumieren bezieht sich auf den Ansatz des bewussten und verantwortungsvollen Verbrauchs von Ressourcen, um die Umweltauswirkungen zu minimieren und langfristig eine nachhaltige Entwicklung zu fördern. Es geht darum, die Bedürfnisse und die Wünsche der Konsumenten zu erfüllen, ohne dabei die Grenzen der natürlichen Ressourcen zu überschreiten oder die Umwelt übermäßig zu belasten. Das nachhaltige Konsumieren erstreckt sich über verschiedene Bereiche des Lebensstils, einschließlich des Produkteinkauf, der Ernährung, des Energieverbrauchs und der Mobilität.
 <h3>Bewusste Kaufentscheidungen</h3>
@@ -106,12 +127,11 @@ Das nachhaltige Konsumieren kann dazu beitragen, das Bewusstsein für das Tierwo
 <h3>Langfristige Tiergesundheit</h3>
 Ein nachhaltiger Ansatz zu der Landwirtschaft und der Lebensmittelproduktion sorgt dafür, dass die Tiere in den gesünderen Umgebungen gehalten werden, was ihre langfristige Gesundheit und Lebensqualität verbessern kann.
 Insgesamt trägt das nachhaltige Konsumieren dazu bei, die Tierquälerei und die negativen Auswirkungen auf die Tiere zu verringern und die besseren Bedingungen für die Tiere zu schaffen. Dies geschieht sowohl durch die Unterstützung der ethischen Praktiken als auch durch die Verringerung des Drucks auf die Ressourcen und die Umweltbelastungen, die die Tierleben gefährden könnten.
+</div>
     </div>
-    <div class="col-12 col-lg-3">
-      <div class="sticky-top">
+    <aside class="mt-5 sf-rubric-tiles" aria-label="Alle Rubriken">
         {% include right-sidebar.md %}
-      </div>
-    </div>
+    </aside>
   </div>
 </div>
 

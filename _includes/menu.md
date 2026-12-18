@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Hauptnavigation">
+<nav class="navbar navbar-expand-lg navbar-dark sf-nav" aria-label="Hauptnavigation">
     <div class="container">
         <a class="navbar-brand" href="/">
             <img class="logo" src="/assets/images/logo_v1_alpha.png" alt="" width="25" height="25" />
@@ -38,4 +38,3 @@
         </div>
     </div>
 </nav>
-<div class="header-line"></div>
