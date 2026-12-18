@@ -11,6 +11,7 @@ layout: base
   {%- assign sidebar_default = 'Gehe zum ' | append: page.title | append: ' Shop' -%}
 {%- endif -%}
 {%- assign modified = page.last_modified_at | default: page.date -%}
+{%- assign category = page.categories[0] -%}
 <article>
 <div class="container">
     <div class="row">
@@ -43,6 +44,11 @@ layout: base
             <div class="align-items-center">
                 {{ content }}
             </div>
+            {% if partner_ended %}
+            {% include active-alternatives.md category=category %}
+            {% endif %}
+            {% capture faq_title %}Häufige Fragen zu {{ page.title }}{% endcapture %}
+            {% include faq.md title=faq_title %}
             {% unless partner_ended %}
             <p class="small text-muted border-top pt-2 mt-4" id="werbehinweis">
                 <strong>Werbehinweis:</strong> Die Schaltflächen zu {{ page.title }} sind Werbelinks (Affiliate-Links).

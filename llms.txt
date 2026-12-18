@@ -20,6 +20,10 @@ gutes-gewissen.com ist ein deutschsprachiges, unabhängiges Verzeichnis nachhalt
 - [Impressum]({{ site.url }}/impressum): Betreiber und Kontakt ({{ site.email }})
 - [Ökostrom- und Ökogas-Tarifvergleich]({{ site.url }}/preisvergleich/oekostrom-und-oekogas-tarife/): Tarife unabhängiger Energieversorger im Vergleich
 
+## Ratgeber
+
+{% for g in site.guides %}- [{{ g.title }}]({{ site.url }}{{ g.url }}): {{ g.shortDescription | strip | normalize_whitespace }}
+{% endfor %}
 {% for rubric in site.rubrics %}
 ## {{ rubric.title }}
 
