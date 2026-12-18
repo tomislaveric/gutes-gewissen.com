@@ -1,0 +1,21 @@
+name: Quali-Check
+description: Shop-Seite anpassen, z. B. wenn ein Partnerprogramm endet. Der Content-Agent merged nach develop.
+title: "Quali: "
+labels: [quali]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://gutes-gewissen.com/haus-und-garten/atisan/
+    validations:
+      required: true
+  - type: textarea
+    id: instructions
+    attributes:
+      label: Anweisungen
+      placeholder: |
+        partnerprogramm beendet, button-link auf kategorie, text-link entfernen
+        oder: partnerprogramm beendet, button-link auf kategorie, textlink ändern in "https://…"
+    validations:
+      required: true

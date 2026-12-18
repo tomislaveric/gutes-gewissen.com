@@ -1,0 +1,100 @@
+name: Auto-merge agent PRs
+
+# After the content agent (issue-agent.md) finishes, build every open agent PR
+# against develop, merge it if the build passes, and deploy dev.
+# Pushes and merges made with GITHUB_TOKEN don't trigger other workflows, so the
+# dev deploy is started explicitly (workflow_dispatch is allowed).
+
+on:
+  workflow_run:
+    workflows: ["Content agent for gutes-gewissen.com"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: agent-auto-merge
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  find:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      prs: ${{ steps.list.outputs.prs }}
+    steps:
+      - name: List open agent PRs against develop
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --base develop --label automated --state open \
+            --json number,author,headRepositoryOwner \
+            -q '[.[] | select(.author.login == "app/github-actions" or .author.login == "github-actions")
+                     | select(.headRepositoryOwner.login == "${{ github.repository_owner }}") | .number]')"
+          echo "Agent PRs: ${prs}"
+          echo "prs=${prs}" >> "$GITHUB_OUTPUT"
+
+  merge:
+    needs: find
+    if: needs.find.outputs.prs != '' && needs.find.outputs.prs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJSON(needs.find.outputs.prs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ matrix.pr }}
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ matrix.pr }}/head
+
+      - name: Refuse changes outside content paths
+        run: |
+          set -euo pipefail
+          files="$(gh pr diff "$PR_NUMBER" --name-only)"
+          echo "$files"
+          if echo "$files" | grep -E '^(\.github/|scripts/|_config|_layouts/|_includes/|_data/|_site/|Gemfile|\.htaccess)'; then
+            echo "::error::PR #$PR_NUMBER touches protected paths; leaving it for manual review"
+            exit 1
+          fi
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Build site
+        run: TARGET=dev ./scripts/build-site.sh
+
+      - name: Merge into develop
+        run: gh pr merge "$PR_NUMBER" --squash --delete-branch
+
+      # "Closes #N" only auto-closes on the default branch, so close it here.
+      - name: Close linked issue
+        run: |
+          set -euo pipefail
+          issue="$(gh pr view "$PR_NUMBER" --json body -q .body | grep -oiE '(closes|fixes|resolves) #[0-9]+' | head -1 | grep -oE '[0-9]+' || true)"
+          if [[ -n "$issue" ]]; then
+            gh issue close "$issue" --comment "Merged in #$PR_NUMBER into develop; deploying to https://dev.gutes-gewissen.com."
+          fi
+
+  deploy:
+    needs: merge
+    if: always() && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy dev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref develop -f target=dev

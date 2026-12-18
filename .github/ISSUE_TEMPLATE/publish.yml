@@ -1,0 +1,27 @@
+name: Neuen Shop veröffentlichen
+description: Der Content-Agent legt die Seite an, merged nach develop und deployt dev.gutes-gewissen.com.
+title: "Publish: "
+labels: [publish]
+body:
+  - type: textarea
+    id: markdown
+    attributes:
+      label: Markdown
+      description: Die komplette Seite inklusive Frontmatter (image und screenshot dürfen leer bleiben).
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: logo
+    attributes:
+      label: Logo
+      description: Logo-Bild hier per Drag & Drop anhängen.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Screenshot hier per Drag & Drop anhängen.
+    validations:
+      required: true

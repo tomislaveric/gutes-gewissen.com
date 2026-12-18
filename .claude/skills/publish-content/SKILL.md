@@ -21,6 +21,31 @@ description: Publish content from todo/ folders to the correct category
 #publish "CentralRösterei"
 ```
 
+### From a GitHub issue
+
+New content arrives as a GitHub issue labeled `publish` (template "Neuen Shop veröffentlichen"). The issue contains:
+
+- **Markdown**: the complete page (frontmatter + text), usually in a ```` ```markdown ```` code block
+- **Logo**: one attached image
+- **Screenshot**: one attached image
+
+When working from an issue, do **step 0** first, then continue with steps 2–7 using the files in `todo/<slug>/`.
+
+#### 0. Recreate the todo folder from the issue
+
+1. Determine `<slug>` from the page's `title` in the frontmatter: lowercase, spaces and `&` → `-`, umlauts `ä/ö/ü/ß` → `ae/oe/ue/ss`, drop all other non `a-z0-9-` characters (e.g. `eat Performance` → `eat-performance`).
+2. Write the markdown (without the code fence) to `todo/<slug>/<slug>.md`.
+3. Download each attachment. Attachments are links like `https://github.com/user-attachments/assets/<id>` (in markdown `![…](…)` or `<img src="…">`):
+   ```bash
+   curl -sSL -o "todo/<slug>/<slug>_logo.download" "<logo-url>"
+   curl -sSL -o "todo/<slug>/<slug>_screenshot.download" "<screenshot-url>"
+   file "todo/<slug>/<slug>_logo.download"
+   ```
+   Use `file` to find the real type and rename to the right extension (`.png`, `.jpg`, `.gif`, `.webp`, `.svg`), e.g. `todo/<slug>/<slug>_logo.png`.
+4. If the markdown, the logo or the screenshot is missing, or a download is not an image, stop and report what is missing instead of guessing.
+
+The rest is identical; `todo/` itself is never committed (it is gitignored), only the copied files in `assets/` and `<category>/_posts/`.
+
 ---
 
 ## Steps
