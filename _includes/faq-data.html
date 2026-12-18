@@ -17,7 +17,8 @@
   {%- assign shop = page.title -%}
   {%- assign checked = page.last_modified_at | default: page.date | date: "%d.%m.%Y" -%}
 
-  {%- capture a -%}{{ page.shortDescription | strip }} Wir führen {{ shop }} in der Rubrik {{ page.rubric }}{% if page.tags %}; Schwerpunkte: {% for t in page.tags limit: 6 %}{{ t | replace: '-', ' ' | strip }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}.{%- endcapture -%}
+  {%- comment -%} Editorial voice only: never reuse shortDescription/description here, they often come from the shop itself. {%- endcomment -%}
+  {%- capture a -%}Wir haben uns {{ shop }} vor der Aufnahme selbst angesehen und nach unseren Kriterien geprüft: Nachhaltigkeit, faire Bedingungen, Transparenz und Verlässlichkeit. Wir führen den Shop in der Rubrik {{ page.rubric }}{% if page.tags %}; Schwerpunkte laut unserer Recherche: {% for t in page.tags limit: 6 %}{{ t | replace: '-', ' ' | strip }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %} (Stand {{ checked }}).{%- endcapture -%}
   {%- capture q -%}Ist {{ shop }} nachhaltig?{%- endcapture -%}
     {%- assign faq_q = faq_q | push: q -%}
   {%- assign faq_a = faq_a | push: a -%}
