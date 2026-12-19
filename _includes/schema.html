@@ -131,7 +131,7 @@
       ]
     }
 {%- endif %}
-{%- if faq_q.size > 0 %},
+{%- if faq_q.size > 0 and page.layout != 'site' %},
     {
       "@type": "FAQPage",
       "@id": "{{ page_url }}#faq",

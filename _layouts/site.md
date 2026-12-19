@@ -47,8 +47,6 @@ layout: base
             {% if partner_ended %}
             {% include active-alternatives.md category=category %}
             {% endif %}
-            {% capture faq_title %}Häufige Fragen zu {{ page.title }}{% endcapture %}
-            {% include faq.md title=faq_title %}
             {% unless partner_ended %}
             <p class="small text-muted border-top pt-2 mt-4" id="werbehinweis">
                 <strong>Werbehinweis:</strong> Die Schaltflächen zu {{ page.title }} sind Werbelinks (Affiliate-Links).
