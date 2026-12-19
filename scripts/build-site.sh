@@ -22,6 +22,35 @@ cd "${repo_root}"
 
 target="${TARGET:-}"
 site_dir="${repo_root}/_site"
+generated_thumbnails="$(mktemp)"
+
+cleanup() {
+  while IFS= read -r -d '' thumbnail; do
+    rm -f -- "${thumbnail}"
+  done < "${generated_thumbnails}"
+  rm -f -- "${generated_thumbnails}"
+}
+trap cleanup EXIT
+
+screenshots_dir="${repo_root}/assets/images/screenshots"
+thumbnails_dir="${screenshots_dir}/w960"
+mkdir -p "${thumbnails_dir}"
+image_tool="$(command -v magick || command -v convert || true)"
+
+while IFS= read -r -d '' screenshot; do
+  thumbnail="${thumbnails_dir}/${screenshot##*/}"
+  if [[ -e "${thumbnail}" ]]; then
+    continue
+  fi
+  if [[ -z "${image_tool}" ]]; then
+    echo "ImageMagick is required to generate missing screenshot thumbnails" >&2
+    exit 1
+  fi
+  printf '%s\0' "${thumbnail}" >> "${generated_thumbnails}"
+  "${image_tool}" "${screenshot}" -resize '960x600>' "${thumbnail}"
+done < <(find "${screenshots_dir}" -maxdepth 1 -type f \
+  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+  -print0)
 
 case "${target}" in
   prod)
